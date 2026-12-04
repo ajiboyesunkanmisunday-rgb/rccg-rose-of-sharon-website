@@ -1,0 +1,15 @@
+node_modules
+apps/*/node_modules
+apps/*/.next
+apps/*/public
+apps/*/.netlify
+packages/*/node_modules
+.next
+.git
+.netlify
+*.tsbuildinfo
+.env
+.env.*
+docs
+deploy
+.DS_Store

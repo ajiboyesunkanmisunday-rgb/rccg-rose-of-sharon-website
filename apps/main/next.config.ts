@@ -8,6 +8,9 @@ const ROS_API_ORIGIN = process.env.ROS_API_ORIGIN || "http://137.184.72.16:6001"
 const TRAINING_URL = (process.env.NEXT_PUBLIC_URL_TRAINING || (process.env.NODE_ENV === "production" ? "https://training.rccgros.org" : "http://localhost:3004")).replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
+  ...(process.env.NEXT_STANDALONE === "1"
+    ? { output: "standalone" as const, outputFileTracingRoot: path.join(__dirname, "../..") }
+    : {}),
   env: { NEXT_PUBLIC_SITE: "main" },
   // the shared package lives two folders up, so let the bundler read from the repository root
   turbopack: { root: path.join(__dirname, "../..") },

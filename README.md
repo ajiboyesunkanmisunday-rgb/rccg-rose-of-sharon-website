@@ -62,7 +62,23 @@ One Netlify project per site, all from this repository, branch `cci-redesign`:
 
 Each app's `netlify.toml` skips the build when neither that app nor `packages/shared` changed.
 
-## Deploying on your own server (Digital Ocean) — the real target
+## Deploying with Docker
+
+Each site has its own Dockerfile (`apps/main/Dockerfile`, `apps/youth/Dockerfile`, `apps/training/Dockerfile`, `apps/media/Dockerfile`) built from the `cci-web/` root context (so shared workspace packages and assets are included) using Next.js standalone output (`NEXT_STANDALONE=1`):
+
+```bash
+docker build \
+  -f apps/main/Dockerfile \
+  --build-arg NEXT_PUBLIC_URL_MAIN=https://www.rccgros.org \
+  --build-arg NEXT_PUBLIC_URL_YOUTH=https://youth.rccgros.org \
+  --build-arg NEXT_PUBLIC_URL_TRAINING=https://training.rccgros.org \
+  --build-arg NEXT_PUBLIC_URL_MEDIA=https://media.rccgros.org \
+  --build-arg ROS_API_ORIGIN=https://api-prod.rccgros.org \
+  -t techeverywhere/cci-main:latest .
+```
+
+At runtime, pass `ROS_API_ORIGIN`, `ROS_API_EMAIL`, and `ROS_API_PASSWORD` as container environment variables (the server listens on port `3000`). The root `docker-compose.yml` builds and runs all four sites alongside ROSMS.
+
 
 Every site is an independent Next.js server, so each runs on its own port and nginx sends each sub-domain to its
 port. Everything needed is in `deploy/`:
