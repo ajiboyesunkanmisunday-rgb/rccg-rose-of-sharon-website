@@ -76,6 +76,7 @@ export default function NewBelieverPage() {
           What Happens Next?
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-[24px] w-full">
+>>>>>>> d7d91b36ba5b86cbc763c4988a3a2434ac9c7178
           {[
             { step: "01", title: "Believer's Class", desc: "Join our free believer's class to understand your new faith, the church, and how to live as a Christian." },
             { step: "02", title: "Personal Follow-up", desc: "A dedicated team member will reach out to welcome you and answer any questions you may have." },
