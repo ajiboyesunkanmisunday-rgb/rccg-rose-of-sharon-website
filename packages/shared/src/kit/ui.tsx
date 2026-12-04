@@ -172,10 +172,10 @@ export function Section({ children, className = "", id }: { children: React.Reac
 }
 
 /** Hero for the form pages (matches the original cci-web form-page hero). */
-export function FormHero({ pill = "FORMS", title, subtitle }: { pill?: string; title: React.ReactNode; subtitle?: string }) {
+export function FormHero({ pill = "FORMS", title, subtitle, compact = false }: { pill?: string; title: React.ReactNode; subtitle?: string; /** a short banner, so the form shows without scrolling */ compact?: boolean }) {
   return (
-    <div className="ros:flex ros:h-[500px] ros:items-center ros:justify-center ros:bg-black ros:lg:h-[700px]">
-      <div className="ros:flex ros:w-full ros:max-w-2xl ros:flex-col ros:items-center ros:gap-6 ros:px-4">
+    <div className={`ros:flex ros:items-center ros:justify-center ros:bg-black ${compact ? "ros:min-h-[220px] ros:pb-5 ros:pt-[84px] ros:lg:min-h-[280px] ros:lg:pt-[110px]" : "ros:h-[500px] ros:lg:h-[700px]"}`}>
+      <div className={`ros:flex ros:w-full ros:max-w-2xl ros:flex-col ros:items-center ros:px-4 ${compact ? "ros:gap-2" : "ros:gap-6"}`}>
         <h5 className="ros:text-xs ros:font-extrabold ros:tracking-widest ros:text-[#FFFFFFCC]">{pill}</h5>
         <h1 className="ros-anton ros:text-center ros:text-2xl ros:uppercase ros:text-white ros:md:text-[46px] ros:md:leading-[55px]">{title}</h1>
         {subtitle && (

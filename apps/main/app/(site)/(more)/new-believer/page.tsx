@@ -67,36 +67,14 @@ export default function NewBelieverPage() {
 
   return (
     <div>
-      <FormHero pill="FORMS" title={<>I'm a New <span className="text-textRed">Believer</span></>} subtitle="Congratulations on your decision to follow Jesus! Register below and we will connect you to resources and people to help you grow in faith." />
-
-      {/* On phones the form comes first, with the next steps under it */}
-      <div className="ros:flex ros:flex-col-reverse ros:md:flex-col">
-      {/* What to Expect */}
-      <section className="ros:bg-[#F4F4F4] ros:px-4 ros:md:px-[60px] ros:lg:px-[120px] ros:py-[84px] ros:flex ros:flex-col ros:gap-[48px] ros:items-center ros:w-full">
-        <h2 className="ros-anton ros:uppercase ros:text-[#000000] ros:text-[48px] ros:leading-normal ros:text-center">
-          What Happens Next?
-        </h2>
-        <div className="ros:grid ros:w-full ros:grid-cols-1 ros:gap-[24px] ros:md:grid-cols-3">
-          {[
-            { step: "01", title: "Believer's Class", desc: "Join our free believer's class to understand your new faith, the church, and how to live as a Christian." },
-            { step: "02", title: "Personal Follow-up", desc: "A dedicated team member will reach out to welcome you and answer any questions you may have." },
-            { step: "03", title: "Join a Group", desc: "Get connected to a small group or ministry within the church where you can grow and build relationships." },
-          ].map((item) => (
-            <div key={item.step} className="ros:bg-white ros:rounded-[16px] ros:flex ros:flex-col ros:gap-[16px] ros:p-[32px] ros:shadow-[0px_4px_20px_rgba(0,0,0,0.08)]">
-              <span className="ros:text-[#DF4E4E] ros:text-[48px] ros:font-bold ros:leading-none">{item.step}</span>
-              <h3 className="ros:text-[#000000] ros:text-[20px] ros:font-bold ros:leading-normal">{item.title}</h3>
-              <p className="ros:text-[#A3A1AF] ros:text-[16px] ros:font-normal ros:leading-[1.6]">{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <FormHero compact pill="FORMS" title={<>I'm a New <span className="text-textRed">Believer</span></>} subtitle="Congratulations on your decision to follow Jesus! Register below and we will connect you to resources and people to help you grow in faith." />
 
       {/* Registration Form */}
       <FormSheet flat>
-        <h2 className="ros-anton ros:uppercase ros:text-[#DF4E4E] ros:text-[48px] ros:leading-normal ros:text-center">
+        <h2 className="ros-anton ros:uppercase ros:text-[#DF4E4E] ros:text-[26px] ros:md:text-[36px] ros:leading-tight ros:text-center">
           Register as a New Believer
         </h2>
-        <p className="ros:text-[#6B7280] ros:text-[20px] ros:font-normal ros:leading-normal ros:text-center ros:max-w-[700px]">
+        <p className="ros:text-[#6B7280] ros:text-[15px] ros:md:text-[17px] ros:font-normal ros:leading-normal ros:text-center ros:max-w-[700px]">
           Fill out the form below and a member of our New Converts team will reach out to you.
         </p>
 
@@ -208,7 +186,26 @@ export default function NewBelieverPage() {
           </form>
         )}
       </FormSheet>
-      </div>
+
+      {/* What to Expect: below the form, which visitors come here for */}
+      <section className="ros:bg-[#F4F4F4] ros:px-4 ros:md:px-[60px] ros:lg:px-[120px] ros:py-[84px] ros:flex ros:flex-col ros:gap-[48px] ros:items-center ros:w-full">
+        <h2 className="ros-anton ros:uppercase ros:text-[#000000] ros:text-[48px] ros:leading-normal ros:text-center">
+          What Happens Next?
+        </h2>
+        <div className="ros:grid ros:w-full ros:grid-cols-1 ros:gap-[24px] ros:md:grid-cols-3">
+          {[
+            { step: "01", title: "Believer's Class", desc: "Join our free believer's class to understand your new faith, the church, and how to live as a Christian." },
+            { step: "02", title: "Personal Follow-up", desc: "A dedicated team member will reach out to welcome you and answer any questions you may have." },
+            { step: "03", title: "Join a Group", desc: "Get connected to a small group or ministry within the church where you can grow and build relationships." },
+          ].map((item) => (
+            <div key={item.step} className="ros:bg-white ros:rounded-[16px] ros:flex ros:flex-col ros:gap-[16px] ros:p-[32px] ros:shadow-[0px_4px_20px_rgba(0,0,0,0.08)]">
+              <span className="ros:text-[#DF4E4E] ros:text-[48px] ros:font-bold ros:leading-none">{item.step}</span>
+              <h3 className="ros:text-[#000000] ros:text-[20px] ros:font-bold ros:leading-normal">{item.title}</h3>
+              <p className="ros:text-[#A3A1AF] ros:text-[16px] ros:font-normal ros:leading-[1.6]">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
