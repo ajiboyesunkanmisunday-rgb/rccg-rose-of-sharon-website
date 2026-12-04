@@ -69,6 +69,8 @@ export default function NewBelieverPage() {
     <div>
       <FormHero pill="FORMS" title={<>I'm a New <span className="text-textRed">Believer</span></>} subtitle="Congratulations on your decision to follow Jesus! Register below and we will connect you to resources and people to help you grow in faith." />
 
+      {/* On phones the form comes first, with the next steps under it */}
+      <div className="ros:flex ros:flex-col-reverse ros:md:flex-col">
       {/* What to Expect */}
       <section className="ros:bg-[#F4F4F4] ros:px-4 ros:md:px-[60px] ros:lg:px-[120px] ros:py-[84px] ros:flex ros:flex-col ros:gap-[48px] ros:items-center ros:w-full">
         <h2 className="ros-anton ros:uppercase ros:text-[#000000] ros:text-[48px] ros:leading-normal ros:text-center">
@@ -206,6 +208,7 @@ export default function NewBelieverPage() {
           </form>
         )}
       </FormSheet>
+      </div>
     </div>
   );
 }
