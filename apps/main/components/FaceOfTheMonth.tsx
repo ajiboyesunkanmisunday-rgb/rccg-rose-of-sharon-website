@@ -1,14 +1,13 @@
 "use client";
 
 import { srcSetFor } from "@ros/shared/picture";
+import Link from "@ros/shared/link";
 import { useEffect, useState } from "react";
 import { parseApiDate } from "@ros/shared/dates";
 
 type Nominee = { id: string; name: string; sex: "MALE" | "FEMALE" | string; photo: string | null; votes: number };
 type EventInfo = { id: string; title?: string; start?: string; end?: string; status: "upcoming" | "open" | "closed"; totalVotes: number };
-type Winner = { name: string; photo: string | null; votes: number };
-type PastEvent = { id: string; title: string; end?: string; male: Winner | null; female: Winner | null };
-type Payload = { available: boolean; reason?: string; event?: EventInfo | null; nominees?: Nominee[]; hallOfFame?: PastEvent[] };
+type Payload = { available: boolean; reason?: string; event?: EventInfo | null; nominees?: Nominee[] };
 
 const fmt = (s?: string) => parseApiDate(s)?.toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" }) ?? "";
 const GROUPS: { sex: string; title: string }[] = [
@@ -17,38 +16,19 @@ const GROUPS: { sex: string; title: string }[] = [
 ];
 
 function initials(name: string) {
-  return name.split(" ").filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase()).join("");
+  return name.split(" ").filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("");
 }
 
-function HallOfFame({ list }: { list: PastEvent[] }) {
-  if (!list.length) return null;
-  const card = (w: Winner | null, label: string) =>
-    w ? (
-      <div className="ros:flex ros:flex-col ros:items-center ros:gap-2 ros:text-center">
-        {w.photo ? (
-          <img src={w.photo} srcSet={srcSetFor(w.photo)} sizes="100vw" alt={w.name} loading="lazy" className="ros:size-24 ros:rounded-full ros:object-cover ros:object-top" />
-        ) : (
-          <span className="ros:flex ros:size-24 ros:items-center ros:justify-center ros:rounded-full ros:bg-black ros:text-2xl ros:font-bold ros:text-white">{initials(w.name)}</span>
-        )}
-        <p className="ros:font-bold">{w.name}</p>
-        <p className="ros:text-xs ros:uppercase ros:tracking-[0.15em] ros:text-[#00000099]">{label} · {w.votes} {w.votes === 1 ? "vote" : "votes"}</p>
-      </div>
-    ) : null;
+function HallOfFameLink() {
   return (
-    <section>
-      <h3 className="ros:mb-6 ros:text-center ros:text-xs ros:font-bold ros:uppercase ros:tracking-[0.25em] ros:text-[#DF4E4E]">Hall of Fame</h3>
-      <div className="ros:grid ros:grid-cols-1 ros:gap-4 ros:md:grid-cols-2 ros:lg:grid-cols-3">
-        {list.map((e) => (
-          <div key={e.id} className="ros:flex ros:flex-col ros:items-center ros:gap-5 ros:rounded-lg ros:border ros:border-[#00000014] ros:bg-[#FAFAFA8F] ros:p-6">
-            <p className="ros:text-sm ros:font-bold ros:uppercase ros:tracking-[0.15em]">{e.title || (parseApiDate(e.end)?.toLocaleDateString("en-GB", { month: "long", year: "numeric" }) ?? "")}</p>
-            <div className="ros:flex ros:flex-wrap ros:justify-center ros:gap-6">
-              {card(e.male, "Brother")}
-              {card(e.female, "Sister")}
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
+    <div className="ros:flex ros:justify-center">
+      <Link
+        href="/face-of-the-month/hall-of-fame"
+        className="ros:rounded-full ros:border ros:border-[#DF4E4E] ros:px-5 ros:py-3 ros:text-center ros:text-[0.75rem] ros:font-extrabold ros:uppercase ros:tracking-[.25em] ros:text-[#DF4E4E] ros:transition ros:hover:bg-[#DF4E4E] ros:hover:text-white"
+      >
+        View Hall of Fame →
+      </Link>
+    </div>
   );
 }
 
@@ -59,8 +39,16 @@ export default function FaceOfTheMonth() {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [message, setMessage] = useState("");
 
-  const load = () => fetch("/api/face-of-the-month", { cache: "no-store" }).then((r) => r.json()).then(setData).catch(() => setData({ available: false, reason: "api" }));
-  useEffect(() => { load(); }, []);
+  const load = async () => {
+    try {
+      const response = await fetch("/api/face-of-the-month", { cache: "no-store" });
+      if (!response.ok) throw new Error("Voting details could not be loaded.");
+      setData(await response.json());
+    } catch {
+      setData({ available: false, reason: "api" });
+    }
+  };
+  useEffect(() => { void load(); }, []);
 
   async function vote(e: React.FormEvent) {
     e.preventDefault();
@@ -88,12 +76,16 @@ export default function FaceOfTheMonth() {
   if (!data) return <p className="ros:py-20 ros:text-center ros:text-[#00000099]">Loading…</p>;
   if (!data.available || !data.event) {
     return (
-      <div className="ros:flex ros:flex-col ros:gap-10">
-        <div className="ros:mx-auto ros:max-w-xl ros:rounded-lg ros:border ros:border-[#00000014] ros:bg-[#FAFAFA8F] ros:p-8 ros:text-center">
+      <div className="ros:flex ros:flex-col ros:gap-8">
+        <div className="ros:mx-auto ros:w-full ros:max-w-xl ros:rounded-lg ros:border ros:border-[#00000014] ros:bg-[#FAFAFA8F] ros:p-8 ros:text-center">
           <p className="ros:text-lg ros:font-bold">{data.available ? "No voting is open right now" : "Voting isn't available right now"}</p>
-          <p className="ros:mt-2 ros:text-[#00000099]">When the church opens the next Face of the Month, the nominees will appear here.</p>
+          <p className="ros:mt-2 ros:text-[#00000099]">
+            {data.available
+              ? "When the church opens the next Face of the Month, the nominees will appear here."
+              : "We could not load the voting details. Please refresh the page or visit the Hall of Fame to see past winners."}
+          </p>
         </div>
-        <HallOfFame list={data.hallOfFame ?? []} />
+        <HallOfFameLink />
       </div>
     );
   }
@@ -139,7 +131,7 @@ export default function FaceOfTheMonth() {
         );
       })}
 
-      <HallOfFame list={data.hallOfFame ?? []} />
+      <HallOfFameLink />
 
       {picked && (
         <div className="ros:fixed ros:inset-0 ros:z-[60] ros:flex ros:items-end ros:justify-center ros:bg-black/60 ros:p-4 ros:md:items-center" role="dialog" aria-modal="true" onClick={close}>
