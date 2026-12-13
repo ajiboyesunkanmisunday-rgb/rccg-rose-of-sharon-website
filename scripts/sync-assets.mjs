@@ -78,6 +78,10 @@ for (const app of apps) {
     }
   }
 
+  // each site has its own llms.txt (the summary AI assistants read), kept beside the app rather than in the pool
+  const llms = path.join(appDir, "llms.txt");
+  if (fs.existsSync(llms)) fs.copyFileSync(llms, path.join(dest, "llms.txt"));
+
   const extraFile = path.join(appDir, "assets.extra.json");
   if (fs.existsSync(extraFile)) {
     for (const rel of JSON.parse(fs.readFileSync(extraFile, "utf8"))) {
