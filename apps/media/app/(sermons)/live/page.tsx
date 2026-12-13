@@ -1,7 +1,7 @@
 import { CHANNEL_URL } from "@/lib/sermons";
 import { CHURCH_LINKS } from "@ros/shared/links";
 
-export const metadata = { title: "Live | RCCG Rose of Sharon Sermons" };
+export const metadata = { title: "Live | RCCG Rose of Sharon Sermons", description: "Watch RCCG Rose of Sharon services live online." };
 
 const CHANNELS = [
   {

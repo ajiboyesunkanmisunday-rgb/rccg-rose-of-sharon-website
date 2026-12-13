@@ -16,6 +16,13 @@ const nextConfig: NextConfig = {
   // (Vercel's default for public files is "re-check every time", which is what made repeat visits slow).
   async headers() {
     return [
+      // kept out of search results: pages that show people, exams and staff views
+      { source: "/exam", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      { source: "/:program/exam", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      { source: "/:program/coordinator", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      { source: "/:program/results", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      { source: "/rila/pastor", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      { source: "/rila/sponsor", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       {
         // standard safety headers; nothing about how the pages look or work changes
         source: "/:path*",

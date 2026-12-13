@@ -3,7 +3,7 @@ import Link from "@ros/shared/link";
 import { Hero, Section, SectionTitle } from "@ros/shared/kit/ui";
 import CelebrationForm from "@/components/CelebrationForm";
 
-export const metadata = { title: "Celebrations | RCCG Rose of Sharon" };
+export const metadata = { title: "Celebrations | RCCG Rose of Sharon", description: "Baby dedication, christening, birthdays and anniversaries at RCCG Rose of Sharon." };
 
 const options = [
   { image: "/home/baby-dedication.jpg", pos: "50% 30%", title: "Baby Dedication", text: "Present your child to the Lord before the church family. Choose a Sunday at least two weeks from today.", href: "/requests/baby-dedication", cta: "Request a dedication" },

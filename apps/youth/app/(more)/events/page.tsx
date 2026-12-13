@@ -3,7 +3,7 @@ import { Hero, Section, SectionTitle, Btn } from "@ros/shared/kit/ui";
 import YouthTabs from "@/components/YouthTabs";
 import { EVENTS } from "@ros/shared/kit/youth";
 
-export const metadata = { title: "Youth Events | RCCG Rose of Sharon" };
+export const metadata = { title: "Youth Events | RCCG Rose of Sharon", description: "Events of the RCCG Rose of Sharon youth fellowship in Ikeja, Lagos." };
 
 export default function YouthEvents() {
   const upcoming = EVENTS.filter((e) => e.status === "upcoming");

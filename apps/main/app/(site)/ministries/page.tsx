@@ -1,5 +1,7 @@
 import Link from "@ros/shared/link";
 
+export const metadata = { title: "Ministries | RCCG Rose of Sharon", description: "Fellowships for men, women, elders, widows, youth and children, and the choir, at RCCG Rose of Sharon." };
+
 export default function MinistriesPage() {
   const ministries = [
     {

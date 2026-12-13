@@ -1,26 +1,15 @@
 import type { Metadata } from "next";
+import { seoDefaults } from "@ros/shared/seo";
+import ChurchData from "@ros/shared/kit/ChurchData";
 import "./globals.css";
 import LayoutWrapper from "@ros/shared/chrome/LayoutWrapper";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
+  ...seoDefaults("main"),
   title: "RCCG Rose of Sharon",
   description:
     "Where God has a permanent seat. Join us for worship, fellowship, and life-changing ministry at RCCG Rose of Sharon.",
-  openGraph: {
-    title: "RCCG Rose of Sharon",
-    description:
-    "Where God has a permanent seat. Join us for worship, fellowship, and life-changing ministry at RCCG Rose of Sharon.",
-    url: "https://rccg-rose-of-sharon.netlify.app",
-    images: [{ url: "/seo.jpg", alt: "RCCG Rose of Sharon" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "RCCG Rose of Sharon",
-    description:
-    "Where God has a permanent seat. Join us for worship, fellowship, and life-changing ministry at RCCG Rose of Sharon.",
-    images: [{ url: "/seo.jpg", alt: "RCCG Rose of Sharon" }],
-  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "129x129", type: "image/x-icon" },
@@ -50,6 +39,7 @@ export default function RootLayout({
         />
       </head>
       <body className="fade-in relative">
+        <ChurchData />
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-5JSPJ93H"

@@ -2,7 +2,7 @@ import { Hero, Section, SectionTitle, Btn } from "@ros/shared/kit/ui";
 import YouthTabs from "@/components/YouthTabs";
 import YouthSocials from "@/components/YouthSocials";
 
-export const metadata = { title: "Youth Social Media | RCCG Rose of Sharon" };
+export const metadata = { title: "Youth Social Media | RCCG Rose of Sharon", description: "Follow the RCCG Rose of Sharon youth fellowship for events, flyers, reels and updates." };
 
 export default function YouthConnect() {
   return (

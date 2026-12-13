@@ -1,6 +1,8 @@
 import Link from "@ros/shared/link";
 import CentresDirectory from "@/components/CentresDirectory";
 
+export const metadata = { title: "House Fellowships in Ikeja, Lagos | RCCG Rose of Sharon", description: "Find an RCCG Rose of Sharon house fellowship near you in Ikeja and nearby parts of Lagos." };
+
 export default function CellChurchPage() {
   return (
     <>

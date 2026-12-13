@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
+import { seoDefaults } from "@ros/shared/seo";
+import ChurchData from "@ros/shared/kit/ChurchData";
 import "./globals.css";
 import "./paper-mobile.css";
 import LayoutWrapper from "@ros/shared/chrome/LayoutWrapper";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
-  title: "Training | RCCG Rose of Sharon",
+  ...seoDefaults("training"),
+  title: { default: "Training | RCCG Rose of Sharon", template: "%s | RCCG Rose of Sharon" },
   description: "Water Baptism, Workers in Training, School of Disciples, School of Ministry, RILA and CSR — training programs at RCCG Rose of Sharon.",
-  openGraph: {
-    title: "Training | RCCG Rose of Sharon",
-    description: "Water Baptism, Workers in Training, School of Disciples, School of Ministry, RILA and CSR — training programs at RCCG Rose of Sharon.",
-    images: [{ url: "/seo.jpg", alt: "RCCG Rose of Sharon" }],
-  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "129x129", type: "image/x-icon" },
@@ -41,6 +39,7 @@ export default function RootLayout({
         />
       </head>
       <body className="fade-in relative">
+        <ChurchData />
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-5JSPJ93H"

@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
+import { seoDefaults } from "@ros/shared/seo";
+import ChurchData from "@ros/shared/kit/ChurchData";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  ...seoDefaults("media"),
   title: "Sermons & Media | RCCG Rose of Sharon",
   description: "Sermons, events, announcements, testimonies and photos from RCCG Rose of Sharon.",
-  openGraph: {
-    title: "Sermons & Media | RCCG Rose of Sharon",
-    description: "Sermons, events, announcements, testimonies and photos from RCCG Rose of Sharon.",
-    images: [{ url: "/seo.jpg", alt: "RCCG Rose of Sharon" }],
-  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "129x129", type: "image/x-icon" },
@@ -38,6 +36,7 @@ export default function RootLayout({
         />
       </head>
       <body className="relative">
+        <ChurchData />
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-5JSPJ93H"

@@ -1,6 +1,6 @@
 import RequestForm from "@/components/RequestForm";
 
-export const metadata = { title: "Welfare Request | RCCG Rose of Sharon" };
+export const metadata = { title: "Welfare Request | RCCG Rose of Sharon", description: "Tell RCCG Rose of Sharon how the church can help you through a difficult time. Requests are handled in confidence." };
 
 export default function WelfarePage() {
   return (

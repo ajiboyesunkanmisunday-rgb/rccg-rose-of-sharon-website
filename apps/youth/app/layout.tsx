@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
+import { seoDefaults } from "@ros/shared/seo";
+import ChurchData from "@ros/shared/kit/ChurchData";
 import "./globals.css";
 import LayoutWrapper from "@ros/shared/chrome/LayoutWrapper";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
+  ...seoDefaults("youth"),
   title: "Youth | RCCG Rose of Sharon",
   description: "The Rose of Sharon youth fellowship — leadership, departments, Youth Sunday, events and how to join.",
-  openGraph: {
-    title: "Youth | RCCG Rose of Sharon",
-    description: "The Rose of Sharon youth fellowship — leadership, departments, Youth Sunday, events and how to join.",
-    images: [{ url: "/seo.jpg", alt: "RCCG Rose of Sharon" }],
-  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "129x129", type: "image/x-icon" },
@@ -40,6 +38,7 @@ export default function RootLayout({
         />
       </head>
       <body className="fade-in relative">
+        <ChurchData />
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-5JSPJ93H"

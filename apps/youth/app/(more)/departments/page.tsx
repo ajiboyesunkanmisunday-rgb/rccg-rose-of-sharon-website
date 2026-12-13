@@ -3,7 +3,7 @@ import { Hero, Section, SectionTitle, Btn } from "@ros/shared/kit/ui";
 import YouthTabs from "@/components/YouthTabs";
 import { DEPARTMENTS } from "@ros/shared/kit/youth";
 
-export const metadata = { title: "Youth Departments | RCCG Rose of Sharon" };
+export const metadata = { title: "Youth Departments | RCCG Rose of Sharon", description: "Departments of the RCCG Rose of Sharon youth fellowship, and where you can serve." };
 
 export default function YouthDepartments() {
   return (

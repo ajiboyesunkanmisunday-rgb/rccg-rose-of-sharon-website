@@ -3,7 +3,7 @@ import { Hero, Section, SectionTitle, Btn } from "@ros/shared/kit/ui";
 import YouthTabs from "@/components/YouthTabs";
 import { DEPARTMENT_HEADS, EXECUTIVES, PRESIDENT, SPECIAL_ADVISERS, VICE_PRESIDENTS } from "@ros/shared/kit/youth";
 
-export const metadata = { title: "Youth Leadership | RCCG Rose of Sharon" };
+export const metadata = { title: "Youth Leadership | RCCG Rose of Sharon", description: "The leaders of the RCCG Rose of Sharon youth fellowship." };
 
 export default function YouthLeadership() {
   return (

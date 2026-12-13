@@ -2,7 +2,7 @@ import { Hero, Section, SectionTitle, Btn } from "@ros/shared/kit/ui";
 import YouthTabs from "@/components/YouthTabs";
 import { VALUES, TBA } from "@ros/shared/kit/youth";
 
-export const metadata = { title: "About the Youth | RCCG Rose of Sharon" };
+export const metadata = { title: "About the Youth | RCCG Rose of Sharon", description: "What the youth fellowship of RCCG Rose of Sharon does: Youth Sunday, Bible study, mentoring, outreach and friendship." };
 
 const DOES = [
   { icon: "⛪", title: "Youth Sunday", text: "Once a month the youth anchor the entire Sunday service." },
