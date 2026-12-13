@@ -186,6 +186,8 @@ export default function Footer() {
           ))}
         </div>
 
+        <p className="mb-6 text-center font-lato text-sm text-white">Midweek Bible study: Tuesdays at 5:30 p.m.</p>
+
         {/* Copyright */}
         <div className="border-t border-[#ffffff33] pt-6 text-center text-xs text-[#FFFFFF66]">
           © Copyright {year} RCCG Rose of Sharon. All Rights Reserved.

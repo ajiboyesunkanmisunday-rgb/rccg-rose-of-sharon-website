@@ -72,18 +72,18 @@ function PastorModal({ onClose }: { onClose: () => void }) {
           <p className="relative mt-2 text-xs font-bold uppercase tracking-[0.2em] text-[#FFFFFF99] md:ml-6">Pastor Emeka Obiagwu · Senior Pastor</p>
           <div className="relative flex flex-col gap-5 md:flex-row md:p-6">
             <p className="flex-1 font-medium leading-7 text-white md:text-left">
-              Placeholder: the biography of the Lead Pastor of RCCG Rose of Sharon will appear here.
+              Pastor Emeka Obiagwu is the Senior Pastor of RCCG Rose of Sharon, a parish of the Redeemed Christian Church of God in GRA Ikeja, Lagos.
               <br /><br />
-              Placeholder: the pastor&apos;s story, calling and vision for the church.
+              The heart of the church is that all people celebrate endless life in Christ Jesus and fully embrace the power of His death, burial and resurrection.
               <br /><br />
-              Placeholder: ministry and leadership responsibilities.
+              It is a family committed to knowing Christ deeply and making Him known, reaching the lost and discipling the saved, one soul at a time.
             </p>
             <p className="flex-1 font-medium leading-7 text-white md:text-left">
-              Placeholder: gifts and ministry highlights — for example <em>Placeholder one</em>, <em>Placeholder two</em> and <em>Placeholder three</em>.
+              The Word of God is the standard for everything taught here, so that every member can understand the lordship of Jesus and grow with joy in the faith.
               <br /><br />
-              Placeholder: books and publications such as <em>Placeholder title</em> and <em>Another placeholder title</em>.
+              Services make room for prayer, prophecy, spiritual songs and the gifts of the Spirit at work in every believer.
               <br /><br />
-              Placeholder: family and any other details the church would like to share.
+              Whether you are visiting for the first time or looking for a church home, you are welcome. Bible study holds every Tuesday at 5:30 p.m.
             </p>
           </div>
         </div>
@@ -272,9 +272,9 @@ export default function AboutPage() {
                   <p className="mt-3 text-xs font-bold uppercase tracking-[0.2em] text-[#FFFFFF99]">Pastor Emeka Obiagwu · Senior Pastor</p>
                 </div>
                 <p className="text-center font-medium leading-7 text-[#FFFFFFA3] md:text-left">
-                  Placeholder: a short introduction to the Lead Pastor of RCCG Rose of Sharon will appear here.
+                  Pastor Emeka Obiagwu is the Senior Pastor of RCCG Rose of Sharon in GRA Ikeja, Lagos.
                   <br /><br />
-                  Share the pastor&apos;s calling, vision and heart for the church.
+                  Here the desire is simple: that you know Christ deeply, grow in His Word and celebrate endless life in Him. You are welcome.
                 </p>
                 <button
                   onClick={() => setModalOpen(true)}
