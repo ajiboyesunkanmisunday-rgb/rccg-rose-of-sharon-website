@@ -7,6 +7,8 @@ const ROS_API_ORIGIN = process.env.ROS_API_ORIGIN || "http://137.184.72.16:6001"
 
 const TRAINING_URL = (process.env.NEXT_PUBLIC_URL_TRAINING || (process.env.NODE_ENV === "production" ? "https://training.rccgros.org" : "http://localhost:3004")).replace(/\/+$/, "");
 
+const MEDIA_URL = (process.env.NEXT_PUBLIC_URL_MEDIA || (process.env.NODE_ENV === "production" ? "https://media.rccgros.org" : "http://localhost:3005")).replace(/\/+$/, "");
+
 const nextConfig: NextConfig = {
   ...(process.env.NEXT_STANDALONE === "1"
     ? { output: "standalone" as const, outputFileTracingRoot: path.join(__dirname, "../..") }
@@ -35,6 +37,10 @@ const nextConfig: NextConfig = {
       { source: "/pre-marital-counselling", destination: "/requests/counseling", permanent: true },
       { source: "/post-marital-counselling", destination: "/requests/counseling", permanent: true },
       { source: "/testimony", destination: "/testimonies", permanent: true },
+      { source: "/testimonies", destination: `${MEDIA_URL}/testimonies`, permanent: false },
+      { source: "/events", destination: `${MEDIA_URL}/events`, permanent: false },
+      { source: "/announcements", destination: `${MEDIA_URL}/announcements`, permanent: false },
+      { source: "/gallery", destination: `${MEDIA_URL}/gallery`, permanent: false },
       { source: "/st", destination: "/ql", permanent: true },
       { source: "/newcampusvolunteers", destination: "/ql", permanent: true },
       { source: "/discipleship", destination: "/ql", permanent: true },

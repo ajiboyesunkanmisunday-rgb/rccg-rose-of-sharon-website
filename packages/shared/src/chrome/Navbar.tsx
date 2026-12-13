@@ -98,6 +98,7 @@ function menuGroups(): MenuGroup[] {
       { href: "/cell-church", label: "House Fellowship" },
       { href: "/membership", label: "Become a member" },
       { href: "/first-timer", label: "First-Timer Registration" },
+      { href: "/second-timer", label: "Second-Timer Registration" },
       { href: "/e-member", label: "E-Member Registration" },
       { href: "/new-believer", label: "New Believer" },
     ] },
@@ -301,6 +302,7 @@ function MobileMenu({ setOpen, pathname }: { setOpen: (v: boolean) => void; path
                 <A onClick={() => setOpen(false)} href="/membership" className="text-sm hover:underline">Become a member</A>
                 <h2 className="mt-3 text-[10px] font-bold uppercase text-[#FFFFFF66]">New here</h2>
                 <A onClick={() => setOpen(false)} href="/first-timer" className="text-sm hover:underline">First-Timer Registration</A>
+                <A onClick={() => setOpen(false)} href="/second-timer" className="text-sm hover:underline">Second-Timer Registration</A>
                 <A onClick={() => setOpen(false)} href="/e-member" className="text-sm hover:underline">E-Member Registration</A>
                 <A onClick={() => setOpen(false)} href="/new-believer" className="text-sm hover:underline">New Believer</A>
               </div>

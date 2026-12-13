@@ -13,6 +13,7 @@ const footerSections = [
       { title: "Become a member",  href: "/membership" },
       { title: "Prayer Request",   href: "/requests/prayer" },
       { title: "First Timers",     href: "/first-timer" },
+      { title: "Second Timers",     href: "/second-timer" },
       { title: "Testimonies",       href: "/testimonies" },
     ],
   },
